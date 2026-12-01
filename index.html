@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenField — AI-native creative suite, fully on your machine</title>
+  <meta name="description" content="OpenField is the full local-inference generation suite for Windows: video, image, audio, faceswap, lipsync, TTS, upscale — running entirely on your own GPU. No cloud, no accounts, no credits." />
+  <meta property="og:title" content="OpenField — local AI generation, one-click" />
+  <meta property="og:description" content="Higgsfield-class video, image, faceswap, TTS & lipsync — running entirely on your own GPU. Unzip, double-click, create." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===== nav: feature tabs ===== -->
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="OpenField home">
+        <span class="brand-mark">⚡</span>
+        <span class="brand-name">OpenField</span>
+      </a>
+      <span class="drops" id="drops-pill" aria-live="polite">New drops <b id="drops-count">5</b></span>
+      <nav class="nav-tabs" aria-label="Categories">
+        <a class="nav-tab" href="#home" data-tab="home">Home</a>
+        <a class="nav-tab" href="#image" data-tab="image">Image</a>
+        <a class="nav-tab" href="#video" data-tab="video">Video</a>
+        <a class="nav-tab" href="#audio" data-tab="audio">Audio</a>
+        <a class="nav-tab coming" id="mcp" href="#mcp" data-tab="mcp" role="button" tabindex="0">MCP <span class="soon">Soon</span></a>
+        <a class="nav-tab" href="#agentic" data-tab="agentic">Agentic</a>
+        <a class="nav-tab" href="#studios" data-tab="studios">Studios</a>
+        <a class="nav-tab" href="#more" data-tab="more">More</a>
+      </nav>
+      <button class="nav-search" id="nav-search" aria-label="Search" aria-expanded="false">⌕</button>
+      <a class="btn btn-primary btn-sm nav-cta" href="download.html">Download</a>
+    </div>
+  </header>
+
+  <!-- search bar (toggled) -->
+  <div class="searchbar" id="searchbar" hidden>
+    <div class="searchbar-inner">
+      <span class="search-ic">⌕</span>
+      <input id="search-input" type="search" placeholder="Search capabilities, models, features…" autocomplete="off" aria-label="Search capabilities" />
+      <span class="search-hint" id="search-hint">Esc to close</span>
+    </div>
+  </div>
+
+  <main id="home">
+    <!-- ===== hero: Higgsfield media-card grid + promo ===== -->
+    <section class="hero-grid">
+      <!-- 1: big media card -->
+      <a class="medcard wide" href="#video" data-reveal>
+        <span class="media-visual video-grad">
+          <span class="mc-label">OpenField</span>
+          <span class="mc-title">Text → Video</span>
+        </span>
+        <span class="mc-cap"><b>TEXT → VIDEO</b> <small>Cinematic video from a plain prompt</small></span>
+      </a>
+      <!-- 2: media card -->
+      <a class="medcard" href="download.html" data-reveal>
+        <span class="media-visual gpu-grad">
+          <span class="gpu-bars"><i></i><i></i><i></i><i></i></span>
+          <span class="mc-title">Choose number of GPUs</span>
+        </span>
+        <span class="mc-cap"><b>ONE GPU, MANY TIERS</b> <small>Auto-quant fits 4&nbsp;GB → 32&nbsp;GB</small></span>
+      </a>
+      <!-- 3: media card -->
+      <a class="medcard" href="#video" data-reveal>
+        <span class="media-visual edit-grad"><span class="mc-title">EDITING<br/>ROOM</span></span>
+        <span class="mc-cap"><b>HIGGSFIELD EDITING ROOM</b> <small>Change the angle, light and camera</small></span>
+      </a>
+
+      <!-- promo banner -->
+      <div class="promo" data-reveal>
+        <div class="promo-copy">
+          <h3 class="promo-title">GENERATE. <span class="lime">ON YOUR OWN GPU.</span></h3>
+          <ul class="promo-list">
+            <li>Unlimited text-to-video, image edit, faceswap &amp; TTS — all local</li>
+            <li>100% offline after the one-time model download · your data never leaves</li>
+            <li>No account, no credits, no API key, no monthly fee</li>
+          </ul>
+          <a class="btn btn-primary btn-lg" href="download.html">Get OpenField free</a>
+          <a class="btn btn-ghost btn-lg" href="#image">See what's inside</a>
+        </div>
+        <span class="promo-visual" aria-hidden="true"></span>
+      </div>
+
+      <!-- trust row -->
+      <div class="feat-grid" data-reveal>
+        <div class="card">
+          <div class="card-ic">🔒</div>
+          <h3>100% local</h3>
+          <p>Your prompts, images and video stay on your machine. Inference runs on your own GPU.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic">🚫</div>
+          <h3>No account · no credits</h3>
+          <p>No signup, no keys, no metered tokens. You pay the electricity, nothing else.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic">🪟</div>
+          <h3>Windows 10/11 · NVIDIA 4→32 GB</h3>
+          <p>Auto-detects your VRAM tier and picks the model quantization that fits.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== image ===== -->
+    <section class="section" id="image">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Image</span>
+        <h2 class="h2">Stills, edits and upscaling</h2>
+        <p class="sub">FLUX.2-class generation, surgical edits, and 4x upscaling — every step on your GPU.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="download.html" data-reveal>
+          <span class="badge">NEW</span>
+          <div class="card-ic">🖼️</div>
+          <h3>Text → Image</h3>
+          <p>FLUX.2-class stills from a plain prompt — single and high-fidelity workflows.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">✏️</div>
+          <h3>Image Edit</h3>
+          <p>Inpaint, outpaint, restyle and multi-reference composite in one pass.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <span class="badge">4K</span>
+          <div class="card-ic">⬆️</div>
+          <h3>Upscale</h3>
+          <p>Real-ESRGAN x4 for crisp, detail-rich stills from small or noisy sources.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">🎨</div>
+          <h3>Colorize</h3>
+          <p>Bring black-and-white photos and footage to life, pixel by pixel.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">🧬</div>
+          <h3>LoRA</h3>
+          <p>Apply community LoRAs for consistent characters, styles and subjects.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== video ===== -->
+    <section class="section alt" id="video">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Video</span>
+        <h2 class="h2">Cinematic, from a prompt</h2>
+        <p class="sub">LTX-2.5 and Wan 2.2 for text-to-video, plus frame interpolation, upscaling and a full editing room.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="download.html" data-reveal>
+          <span class="badge">NEW</span>
+          <div class="card-ic">🎬</div>
+          <h3>Text → Video</h3>
+          <p>Cinematic video from a plain prompt — LTX-2.5 and Wan 2.2, tier-tuned.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <span class="badge">4K</span>
+          <div class="card-ic">🖼️</div>
+          <h3>Image → Video</h3>
+          <p>Animate a still image into a short clip — camera moves, parallax, physics.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">🎞️</div>
+          <h3>Frame Interp</h3>
+          <p>RIFE 24→60 fps smooth playback without re-encoding artifacts.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">⬆️</div>
+          <h3>Video Upscale</h3>
+          <p>RTVSR-class video upscaling for sharper, cleaner output.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">🎥</div>
+          <h3>Editing Room</h3>
+          <p>Change the angle, light and camera of any generated or uploaded video.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== audio ===== -->
+    <section class="section" id="audio">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Audio</span>
+        <h2 class="h2">Voices that sound human</h2>
+        <p class="sub">Local TTS, voice cloning and audio effects — no API key, no cloud, no metered tokens.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="download.html" data-reveal>
+          <span class="badge">NEW</span>
+          <div class="card-ic">🎙️</div>
+          <h3>Text to Speech</h3>
+          <p>Qwen3-TTS, Chatterbox and Kokoro — neural voices, local, no API key.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">🗣️</div>
+          <h3>Voice Cloning</h3>
+          <p>Clone a voice from a short sample and speak in it, fully on-device.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">🔊</div>
+          <h3>Audio Effects</h3>
+          <p>Reverb, pitch, denoise and more — a small suite of local audio transforms.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== agentic ===== -->
+    <section class="section alt" id="agentic">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Agentic</span>
+        <h2 class="h2">Generation you can script</h2>
+        <p class="sub">Agent-driven generation, batch/queue of jobs, real-time WebSocket progress, and idempotent job keys so re-runs are safe.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="download.html" data-reveal>
+          <span class="badge">SOON</span>
+          <div class="card-ic">🤖</div>
+          <h3>Agent-driven Generation</h3>
+          <p>Hand a goal to an agent; it plans, queues and runs the generations on your GPU.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">📋</div>
+          <h3>Batch / Queue</h3>
+          <p>Queue many jobs at once — OpenField runs them in order with backpressure.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">📡</div>
+          <h3>WebSocket Progress</h3>
+          <p>Live per-step progress over WebSocket, streamed to your browser.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">🔁</div>
+          <h3>Idempotent Job Keys</h3>
+          <p>Every job has a stable key — re-running the same request is a no-op, not a duplicate.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== studios ===== -->
+    <section class="section" id="studios">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Studios</span>
+        <h2 class="h2">Face &amp; motion tools</h2>
+        <p class="sub">Swap, sync, portrait and restore — the studio tools Higgsfield made famous, running on your own GPU.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">👤</div>
+          <h3>Face Swap</h3>
+          <p>InsightFace inswapper — a classic move, with detection and landmarking.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <span class="badge">NEW</span>
+          <div class="card-ic">🗣️</div>
+          <h3>Lip Sync</h3>
+          <p>Drive a face to any audio with MuseTalk / LiveSync — local, no API.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">🖼️</div>
+          <h3>Live Portrait</h3>
+          <p>Bring a still portrait to life with subtle motion and expression.</p>
+        </a>
+        <a class="card" href="download.html" data-reveal>
+          <div class="card-ic">✨</div>
+          <h3>Face Restore</h3>
+          <p>CodeFormer — repair and enhance faces, even from low-res or noisy sources.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== more (full model catalog, fetched from the signed catalog) ===== -->
+    <section class="section alt" id="more">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">The full stack</span>
+        <h2 class="h2">Every model in the catalog</h2>
+        <p class="sub">Rendered live from the signed catalog at <code>/api/catalog.json</code> — what you see here is exactly what the app ships with.</p>
+      </div>
+      <div class="model-grid" id="model-catalog" data-reveal></div>
+      <p class="fline dim" style="margin-top:24px; text-align:center;">
+        <a href="models.html" style="color:var(--lime); text-decoration:underline; text-underline-offset:3px;">View all models →</a>
+      </p>
+    </section>
+
+    <!-- ===== central promo (talent-contest style) ===== -->
+    <section class="bigpromo" id="bigpromo">
+      <div class="bigpromo-stage" data-reveal>
+        <div class="bigpromo-badge">
+          <span class="brand"><span class="brand-mark">⚡</span></span>
+          <span class="bigpromo-brand">OpenField</span>
+        </div>
+        <div class="bigpromo-title">$<span>∞</span><span class="free">FREE</span></div>
+        <div class="bigpromo-sub">UNLIMITED LOCAL GENERATION · ON YOUR OWN GPU</div>
+        <div class="bigpromo-cta">
+          <a class="btn btn-primary btn-lg" href="download.html">Download OpenField</a>
+          <a class="btn btn-ghost btn-lg" href="download.html">See setup steps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="brand"><span class="brand-mark">⚡</span> OpenField</span>
+      <p class="fline">Local inference. Your hardware. Your data.</p>
+      <p class="fline">
+        <a href="download.html" style="color:var(--lime);">Download</a>
+        &nbsp;·&nbsp;
+        <a href="models.html" style="color:var(--lime);">Models</a>
+        &nbsp;·&nbsp;
+        <a href="download.html#faq" style="color:var(--lime);">FAQ</a>
+        &nbsp;·&nbsp;
+        Signed catalog: <code>/api/catalog.json</code>
+      </p>
+      <p class="fline dim">© 2026 OpenField · Built for the Windows community.</p>
+    </div>
+  </footer>
+
+  <!-- MCP coming-soon modal -->
+  <div class="modal" id="mcp-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mcp-modal-title">
+      <button class="modal-x" data-close aria-label="Close">×</button>
+      <span class="eyebrow">Coming soon</span>
+      <h3 class="modal-title" id="mcp-modal-title">OpenField MCP</h3>
+      <p class="modal-body">
+        An MCP server that lets Claude and other agents drive your local OpenField
+        models directly — generate images and video inside your agent, on your
+        machine. We're wiring it up now.
+      </p>
+      <form id="mcp-notify" novalidate>
+        <label for="mcp-email" style="display:block; font-size:13px; color:var(--dim); margin-bottom:8px; font-weight:600;">Notify me when it ships</label>
+        <div style="display:flex; gap:10px;">
+          <input id="mcp-email" type="email" required placeholder="you@example.com"
+                 style="flex:1; background:var(--bg-2); border:1px solid var(--line-2); border-radius:10px; padding:11px 14px; color:var(--text); font-family:inherit; font-size:14.5px; outline:none;" />
+          <button type="submit" class="btn btn-primary">Notify me</button>
+        </div>
+        <p id="mcp-notify-msg" style="margin:10px 0 0; font-size:13.5px; color:var(--dim); min-height:18px;" aria-live="polite"></p>
+      </form>
+      <p style="margin:18px 0 0;"><a class="btn btn-ghost" href="download.html">Download the app</a></p>
+    </div>
+  </div>
+
+  <script src="site.js"></script>
+</body>
+</html>

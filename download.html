@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Download OpenField — Windows, one-click local AI generation</title>
+  <meta name="description" content="Download OpenField for Windows: a single self-contained package. Unzip, double-click, create — video, images, faceswap, TTS, all on your own GPU. No cloud, no accounts, no credits." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://openfield-pages.higgsfeild.workers.dev/download.html" />
+  <meta property="og:title" content="Download OpenField" />
+  <meta property="og:description" content="One-click local AI generation for Windows. Unzip, double-click, create on your own GPU." />
+  <meta property="og:image" content="/og-image.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===== nav ===== -->
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="OpenField home">
+        <span class="brand-mark">⚡</span>
+        <span class="brand-name">OpenField</span>
+      </a>
+      <span class="drops">New drops <b>5</b></span>
+      <nav class="nav-tabs" aria-label="Site">
+        <a class="nav-tab active" href="index.html">Home</a>
+        <a class="nav-tab" href="models.html">Models</a>
+        <a class="nav-tab" href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="#download">Download</a>
+    </div>
+  </header>
+
+  <main class="dl-page">
+    <!-- ===== hero + download card ===== -->
+    <section class="dl-hero" id="download">
+      <span class="eyebrow">Free · Windows x64 · NVIDIA GPU</span>
+      <h1 class="h1 dl-title">Get OpenField</h1>
+      <p class="lead dl-sub">
+        One self-contained package — the backend, a pinned ComfyUI build, and the
+        web studio. Unzip it, double-click it, and you're creating on your own
+        GPU. No install, no account, no cloud, no credits.
+      </p>
+
+      <div class="dl-card">
+        <div class="dl-card-main">
+          <div class="dl-card-top">
+            <span class="dl-ver">v0.1.0</span>
+            <span class="dl-plat">Windows 10 / 11 · x64</span>
+          </div>
+          <a class="btn btn-primary btn-xl" id="dl-btn" href="#download" aria-busy="true">
+            <span class="btn-ic">⬇</span> <span class="dl-btn-label">Checking for the download…</span>
+          </a>
+          <p class="dl-meta">~4.3 GB · zip · fully offline after a one-time model download</p>
+          <p class="dl-note" id="dl-hash" data-slot="sha256">Loading SHA-256…</p>
+        </div>
+        <ul class="dl-reqs">
+          <li><b>NVIDIA GPU</b> · CUDA, 4&nbsp;GB → 32&nbsp;GB VRAM</li>
+          <li><b>~8&nbsp;GB free disk</b> for the app + your models</li>
+          <li><b>Windows 10 / 11</b> · x64</li>
+          <li><b>Internet</b> only to fetch models you choose</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== setup steps ===== -->
+    <section class="section setup" id="setup">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Setup · 3 steps</span>
+        <h2 class="h2">That's the install</h2>
+        <p class="sub">No compilers, no Python, no environment variables. If you can unzip a folder, you can run OpenField.</p>
+      </div>
+      <div class="steps setup-steps">
+        <div class="step" data-reveal>
+          <div class="step-num">1</div>
+          <h3>Unzip</h3>
+          <p>Extract the folder to a drive with room for your models. Keep the layout intact — the app looks for <code>start-openfield.bat</code> one level up from the exe.</p>
+        </div>
+        <div class="step" data-reveal>
+          <div class="step-num">2</div>
+          <h3>Double-click</h3>
+          <p>Run <code>start-openfield.bat</code>. The backend boots, ComfyUI starts, and your browser opens the studio automatically at <code>127.0.0.1:8790</code>.</p>
+        </div>
+        <div class="step" data-reveal>
+          <div class="step-num">3</div>
+          <h3>Create</h3>
+          <p>Pick a model — download it, or load one you already have on disk — drop a prompt, and it runs entirely on your GPU.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== first model ===== -->
+    <section class="section alt" id="firstmodel">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">First run</span>
+        <h2 class="h2">Add a model, then generate</h2>
+        <p class="sub">Nothing is downloaded for you. For each model you can either grab it from its original source, or point at a copy you already have.</p>
+      </div>
+      <div class="mrow-cols">
+        <div class="mcol" data-reveal>
+          <div class="mcol-ic">⬇</div>
+          <h3>Download</h3>
+          <p>One-click from the original source. OpenField auto-picks the quantization that fits your VRAM tier, verifies it by SHA-256, and shows progress.</p>
+        </div>
+        <div class="mcol" data-reveal>
+          <div class="mcol-ic">📁</div>
+          <h3>Load from disk</h3>
+          <p>Already have the weights? Paste the file path. OpenField verifies it against the signed catalog, copies it into place, and the model is ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== faq ===== -->
+    <section class="section" id="faq">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Questions</span>
+        <h2 class="h2">Before you download</h2>
+      </div>
+      <div class="faq" id="faq-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="brand"><span class="brand-mark">⚡</span> OpenField</span>
+      <p class="fline">Local inference. Your hardware. Your data.</p>
+      <p class="fline dim">Signed catalog: <code>/api/catalog.json</code> · Built for the Windows community.</p>
+    </div>
+  </footer>
+
+  <script src="download.js"></script>
+</body>
+</html>

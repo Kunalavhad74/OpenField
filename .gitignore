@@ -1,0 +1,3 @@
+# The 4.3 GB release zip is shipped as a GitHub Release asset, not in git.
+*.zip
+*.zip.sha256

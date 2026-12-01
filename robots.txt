@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://openfield-pages.higgsfeild.workers.dev/sitemap.xml

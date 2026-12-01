@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Models — OpenField</title>
+  <meta name="description" content="Every OpenField model in one live, signed catalog — diffusion, audio, faceswap, lipsync, LoRA and upscale. This list is pulled straight from the signed catalog, so it reflects exactly what the app can run." />
+  <meta name="theme-color" content="#0f1113" />
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OpenField" />
+  <meta property="og:title" content="Models — OpenField" />
+  <meta property="og:description" content="Every OpenField model in one live, signed catalog — pulled straight from /api/catalog.json, so it's exactly what the app can run." />
+  <meta property="og:url" content="https://openfield.ai/models.html" />
+  <meta property="og:image" content="/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Models — OpenField" />
+  <meta name="twitter:description" content="The full, live, signed model catalog — every model the app can run on your own GPU." />
+  <meta name="twitter:image" content="/og-image.png" />
+
+  <!-- favicons -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* Page-local: the catalog page doesn't use the nav's feature-tab pills (it IS the catalog),
+       so keep the full brand row and just space the Download CTA out. No site stylesheet is touched. */
+    .nav-cta { margin-left: auto; }
+    @media (max-width: 620px) { .drops { display: none; } .nav-cta { margin-left: auto; } }
+
+    /* model page header: left-aligned, catalog context */
+    .page-head { max-width: 1280px; margin: 0 auto; padding: 56px 24px 8px; }
+    .page-head .h1 { margin: 18px 0 14px; }
+    .page-head .lead { margin: 0; }
+
+    /* controls row: filter chips + search + live/version label */
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; max-width: 1280px; margin: 28px auto 0; padding: 0 24px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { font: inherit; font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em; text-transform: none; color: var(--dim); background: var(--panel); border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: color .14s, background .14s, border-color .14s; white-space: nowrap; }
+    .chip:hover { color: var(--text); border-color: #43474d; background: var(--panel-2); }
+    .chip.active { background: var(--lime); color: #161616; border-color: var(--lime); }
+    .ctl-search { position: relative; margin-left: auto; }
+    .ctl-search .search-ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .ctl-search input { width: 250px; max-width: 44vw; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 14px 10px 36px; color: var(--text); font: inherit; font-size: 15px; outline: none; }
+    .ctl-search input:focus { border-color: var(--lime); }
+    .ctl-search input::placeholder { color: var(--dim-2); }
+    @media (max-width: 900px) { .ctl-search { margin-left: 0; width: 100%; } .ctl-search input { width: 100%; max-width: none; } }
+    .ctl-meta { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--dim-2); letter-spacing: 0.02em; white-space: nowrap; }
+    .ctl-meta code { font-size: 11.5px; padding: 1px 6px; }
+    .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(209, 254, 23, 0.16); animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
+    /* result count (shows when a filter or search is active) */
+    #result-count { font-size: 12.5px; color: var(--dim-2); letter-spacing: 0.02em; }
+    #result-count b { color: var(--dim); font-weight: 700; }
+
+    /* friendly error / offline state */
+    .cat-error { grid-column: 1 / -1; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 44px 24px; text-align: center; max-width: 620px; width: 100%; margin: 0 auto; }
+    .cat-error .err-ic { font-size: 30px; margin-bottom: 14px; }
+    .cat-error h3 { font-size: 19px; margin-bottom: 10px; }
+    .cat-error p { color: var(--dim); font-size: 14.5px; line-height: 1.6; margin: 0 auto 22px; max-width: 420px; }
+    .cat-error .btn { margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <!-- ===== nav (shared with index.html: brand → index, download CTA → download.html) ===== -->
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="OpenField home">
+        <span class="brand-mark">⚡</span>
+        <span class="brand-name">OpenField</span>
+      </a>
+      <span class="drops">New drops <b>5</b></span>
+      <a class="btn btn-primary btn-sm nav-cta" href="download.html">Download</a>
+    </div>
+  </header>
+
+  <main id="models">
+    <!-- ===== page header ===== -->
+    <div class="page-head">
+      <span class="eyebrow">Model catalog</span>
+      <h1 class="h1">Every model, one catalog</h1>
+      <p class="lead">
+        This list is pulled live from OpenField's <code>/api/catalog.json</code> — the signed
+        catalog the app itself reads. So what you see here is exactly the set of models the
+        app can download and run on your GPU. Filter by kind, or search by name.
+      </p>
+    </div>
+
+    <!-- ===== controls: kind filters + search + live/version ===== -->
+    <div class="controls" role="toolbar" aria-label="Filter the model catalog">
+      <div class="chips" id="chips" role="group" aria-label="Filter by model kind">
+        <button type="button" class="chip active" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="image">Image</button>
+        <button type="button" class="chip" data-filter="video">Video</button>
+        <button type="button" class="chip" data-filter="audio">Audio</button>
+        <button type="button" class="chip" data-filter="faces">Faces</button>
+        <button type="button" class="chip" data-filter="lipsync">Lip-sync</button>
+        <button type="button" class="chip" data-filter="lora">LoRA</button>
+        <button type="button" class="chip" data-filter="upscale">Upscale</button>
+      </div>
+      <label class="ctl-search">
+        <span class="search-ic" aria-hidden="true">⌕</span>
+        <input id="model-search" type="search" placeholder="Search models…" autocomplete="off" />
+      </label>
+      <span class="ctl-meta"><span class="live-dot" aria-hidden="true"></span><span id="live-label">Loading…</span></span>
+    </div>
+
+    <!-- ===== the grid (filled by models.js) ===== -->
+    <section class="section" style="padding-top: 32px;">
+      <span id="result-count" aria-live="polite"></span>
+      <div class="model-grid" id="model-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="brand"><span class="brand-mark">⚡</span> <a href="index.html">OpenField</a></span>
+      <p class="fline">Local inference. Your hardware. Your data.</p>
+      <p class="fline dim">
+        <a href="index.html">Home</a> ·
+        <a href="models.html">Models</a> ·
+        <a href="download.html">Download</a> ·
+        Signed catalog: <code>/api/catalog.json</code> · © 2026 OpenField
+      </p>
+    </div>
+  </footer>
+
+  <script src="models.js"></script>
+</body>
+</html>
